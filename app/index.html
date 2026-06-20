@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABN Motors — Démo</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a0a;--carbon:#161616;--carbon-light:#1f1f1f;
+  --red:#E8222B;--red-dark:#B81720;--white:#fff;--gray:#9a9a9a;--border:rgba(255,255,255,.08);
+}
+body{font-family:'Inter',sans-serif;background:var(--black);color:#fff;overflow-x:hidden}
+.display{font-family:'Archivo Black',sans-serif}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:72px;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Archivo Black',sans-serif;font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:center;gap:2px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:2.2rem}
+.nav-link{font-size:.8rem;font-weight:600;color:#ccc;text-decoration:none;letter-spacing:.02em;transition:color .2s;cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif}
+.nav-link:hover{color:var(--red)}
+.nav-actions{display:flex;align-items:center;gap:1.2rem}
+.nav-phone{font-size:.8rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px}
+.btn-nav{padding:9px 20px;background:var(--red);color:#fff;border:none;border-radius:3px;font-weight:700;font-size:.78rem;letter-spacing:.03em;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s}
+.btn-nav:hover{background:var(--red-dark)}
+
+.page{display:none}.page.active{display:block}
+
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;background-size:cover;background-position:center}
+.hero-slide.active{opacity:1}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 45%,rgba(10,10,10,.25) 100%)}
+.hero-content{position:relative;z-index:5;height:100%;display:flex;align-items:center;padding:0 3rem;padding-top:72px}
+.hero-text{max-width:560px}
+.hero-eyebrow{font-size:.8rem;font-weight:600;color:#ddd;letter-spacing:.04em;margin-bottom:1rem}
+.hero-eyebrow b{color:var(--red)}
+.hero-title{font-family:'Archivo Black',sans-serif;font-size:3.4rem;line-height:1.05;letter-spacing:-.01em;margin-bottom:1.6rem}
+.hero-title em{font-style:normal;color:var(--red)}
+.hero-actions{display:flex;gap:14px}
+.btn-primary{padding:14px 28px;background:var(--red);color:#fff;border:none;border-radius:3px;font-weight:700;font-size:.85rem;letter-spacing:.03em;cursor:pointer;display:flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;transition:background .2s}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-ghost-hero{padding:14px 28px;background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:3px;font-weight:700;font-size:.85rem;letter-spacing:.03em;cursor:pointer;font-family:'Inter',sans-serif}
+
+.filter-widget{position:absolute;right:3rem;top:50%;transform:translateY(-50%);width:340px;background:rgba(15,15,15,.92);border:1px solid var(--border);border-radius:6px;padding:1.8rem;z-index:6;backdrop-filter:blur(6px)}
+.filter-title{font-size:1.05rem;font-weight:700;margin-bottom:1.3rem;line-height:1.4}
+.filter-title b{color:var(--red)}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.filter-select{width:100%;padding:11px 12px;background:var(--carbon-light);border:1px solid var(--border);color:#fff;border-radius:4px;font-size:.82rem;font-family:'Inter',sans-serif;appearance:none;cursor:pointer}
+.filter-select.full{margin-bottom:10px}
+.btn-search{width:100%;padding:13px;background:var(--red);color:#fff;border:none;border-radius:4px;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-family:'Inter',sans-serif;transition:background .2s}
+.btn-search:hover{background:var(--red-dark)}
+
+.hero-dots{position:absolute;bottom:2rem;left:3rem;display:flex;gap:8px;z-index:6}
+.hero-dot{width:32px;height:3px;background:rgba(255,255,255,.25);border:none;cursor:pointer;transition:background .2s}
+.hero-dot.active{background:var(--red)}
+
+.trust-strip{display:flex;align-items:center;justify-content:center;gap:3.5rem;padding:1.2rem 2rem;background:var(--carbon);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;color:#ccc}
+.trust-num{font-family:'Archivo Black',sans-serif;color:var(--red);font-size:1.1rem}
+
+.section{padding:5rem 3rem}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.section-eyebrow{font-size:.78rem;font-weight:700;color:var(--red);letter-spacing:.08em;margin-bottom:.6rem}
+.section-title{font-family:'Archivo Black',sans-serif;font-size:2.2rem;letter-spacing:-.01em}
+.section-link{font-size:.82rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif}
+.section-link:hover{color:var(--red)}
+
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.car-card{background:var(--carbon);border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s}
+.car-card:hover{transform:translateY(-6px);border-color:var(--red)}
+.car-img{height:200px;background-size:cover;background-position:center;position:relative}
+.car-tag{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:.68rem;font-weight:700;padding:5px 11px;border-radius:3px;letter-spacing:.03em}
+.car-body{padding:1.3rem 1.4rem}
+.car-name{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.car-cat{font-size:.78rem;color:var(--gray);margin-bottom:1rem}
+.car-specs{display:flex;gap:14px;margin-bottom:1.2rem;flex-wrap:wrap}
+.car-spec{display:flex;align-items:center;gap:6px;font-size:.74rem;color:#ccc}
+.car-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:1rem}
+.car-price{font-family:'Archivo Black',sans-serif;font-size:1.1rem;color:var(--red)}
+.car-cta{font-size:.75rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.service-card{padding:2.4rem 2rem;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .25s}
+.service-card:last-child{border-right:none}
+.service-card:hover{background:var(--carbon)}
+.service-icon{width:48px;height:48px;background:rgba(232,34,43,.12);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem;font-size:1.4rem;color:var(--red)}
+.service-name{font-size:1.05rem;font-weight:700;margin-bottom:.6rem}
+.service-desc{font-size:.85rem;color:var(--gray);line-height:1.6}
+
+.finance-section{background:linear-gradient(135deg,var(--carbon) 0%,var(--black) 100%);border:1px solid var(--border);border-radius:8px;padding:3rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;margin:0 3rem 5rem}
+.finance-title{font-family:'Archivo Black',sans-serif;font-size:1.9rem;margin-bottom:1rem;line-height:1.2}
+.finance-title em{color:var(--red)}
+.finance-desc{color:#ccc;font-size:.9rem;line-height:1.7;margin-bottom:1.6rem}
+.sim-card{background:var(--black);border:1px solid var(--border);border-radius:6px;padding:1.6rem}
+.sim-row{margin-bottom:1.1rem}
+.sim-label{font-size:.74rem;color:var(--gray);margin-bottom:6px;display:flex;justify-content:space-between}
+.sim-label b{color:#fff}
+.sim-slider{width:100%;accent-color:var(--red)}
+.sim-result{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline}
+.sim-result-num{font-family:'Archivo Black',sans-serif;font-size:1.6rem;color:var(--red)}
+
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:var(--carbon);border:1px solid var(--border);border-radius:6px;padding:1.8rem}
+.testi-stars{color:var(--red);font-size:.85rem;margin-bottom:1rem;letter-spacing:2px}
+.testi-text{font-size:.88rem;color:#ddd;line-height:1.7;margin-bottom:1.3rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.testi-name{font-size:.85rem;font-weight:700}
+.testi-role{font-size:.72rem;color:var(--gray)}
+
+.cta-band{background:var(--red);padding:3.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.cta-band-title{font-family:'Archivo Black',sans-serif;font-size:1.8rem;max-width:480px;line-height:1.2}
+.btn-cta-white{padding:15px 30px;background:#fff;color:var(--red);border:none;border-radius:3px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:'Inter',sans-serif}
+
+footer{padding:3rem;display:flex;justify-content:space-between;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.78rem;color:var(--gray)}
+.footer-links{display:flex;gap:1.8rem}
+.footer-link{font-size:.78rem;color:var(--gray);cursor:pointer}
+.footer-link:hover{color:var(--red)}
+
+.detail-hero{height:480px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:3rem}
+.detail-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.1) 0%,rgba(10,10,10,.95) 100%)}
+.detail-hero-content{position:relative;z-index:2}
+.detail-tag{background:var(--red);display:inline-block;padding:5px 12px;border-radius:3px;font-size:.72rem;font-weight:700;margin-bottom:1rem}
+.detail-title{font-family:'Archivo Black',sans-serif;font-size:3rem}
+.detail-body{padding:3rem;display:grid;grid-template-columns:2fr 1fr;gap:3rem}
+.detail-specs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:1.5rem}
+.detail-spec-card{background:var(--carbon);border:1px solid var(--border);border-radius:6px;padding:1.1rem}
+.detail-spec-label{font-size:.72rem;color:var(--gray);margin-bottom:5px}
+.detail-spec-val{font-size:1rem;font-weight:700}
+.detail-sidebar{background:var(--carbon);border:1px solid var(--border);border-radius:6px;padding:1.6rem;align-self:start}
+.back-btn{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:#fff;cursor:pointer;background:none;border:none;margin-bottom:1.5rem;font-family:'Inter',sans-serif}
+.back-btn:hover{color:var(--red)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ABN <span>MOTORS</span></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="go('home')">Accueil</button>
+    <button class="nav-link" onclick="go('catalog')">Nos voitures</button>
+    <button class="nav-link" onclick="go('home');scrollSoon('services')">Services</button>
+    <button class="nav-link" onclick="go('home');scrollSoon('finance')">Financement</button>
+    <button class="nav-link" onclick="go('home');scrollSoon('contact')">Contact</button>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-phone">📞 (237) 233-45-67-89</div>
+    <button class="btn-nav" onclick="go('catalog')">Voir le stock</button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+
+  <section class="hero" id="hero">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1600&q=80')"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow">ABN MOTORS · <b>The Future in Motion</b></div>
+        <h1 class="hero-title">Trouvez la voiture <em>parfaite</em> pour votre route.</h1>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="go('catalog')">Voir le stock →</button>
+          <button class="btn-ghost-hero" onclick="go('home');scrollSoon('finance')">Simuler un financement</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-widget">
+      <div class="filter-title">Commencez par <b>choisir</b> votre voiture</div>
+      <select class="filter-select full"><option>Marque</option><option>Toyota</option><option>Mercedes-Benz</option><option>Hyundai</option><option>Ford</option></select>
+      <div class="filter-row">
+        <select class="filter-select"><option>Année</option><option>2026</option><option>2025</option><option>2024</option></select>
+        <select class="filter-select"><option>Modèle</option><option>SUV</option><option>Berline</option><option>Pickup</option></select>
+      </div>
+      <select class="filter-select full"><option>Type de carburant</option><option>Essence</option><option>Diesel</option><option>Hybride</option></select>
+      <select class="filter-select full"><option>Budget</option><option>10M - 20M FCFA</option><option>20M - 35M FCFA</option><option>35M+ FCFA</option></select>
+      <button class="btn-search" onclick="go('catalog')">🔍 Rechercher</button>
+    </div>
+
+    <div class="hero-dots">
+      <button class="hero-dot active" onclick="setSlide(0)"></button>
+      <button class="hero-dot" onclick="setSlide(1)"></button>
+      <button class="hero-dot" onclick="setSlide(2)"></button>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item"><span class="trust-num">15+</span> ans d'expertise</div>
+    <div class="trust-item"><span class="trust-num">500+</span> véhicules livrés</div>
+    <div class="trust-item"><span class="trust-num">8</span> marques partenaires</div>
+    <div class="trust-item"><span class="trust-num">4.8★</span> satisfaction client</div>
+  </div>
+
+  <section class="section" id="featured">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Sélection du moment</div>
+        <h2 class="section-title">Découvrir nos voitures</h2>
+      </div>
+      <button class="section-link" onclick="go('catalog')">Voir tout le catalogue →</button>
+    </div>
+    <div class="cars-grid" id="featuredCars"></div>
+  </section>
+
+  <section class="section" id="services" style="background:var(--black)">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Pourquoi ABN Motors</div>
+        <h2 class="section-title">Un service complet, de A à Z</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🚗</div>
+        <div class="service-name">Essai routier gratuit</div>
+        <div class="service-desc">Réservez un créneau et testez le véhicule de votre choix avant tout engagement.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💳</div>
+        <div class="service-name">Financement sur-mesure</div>
+        <div class="service-desc">Des plans de paiement adaptés à votre budget, avec un accompagnement personnalisé.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <div class="service-name">Garantie & entretien</div>
+        <div class="service-desc">Un service après-vente certifié pour garder votre véhicule en parfait état.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finance-section" id="finance">
+    <div>
+      <h2 class="finance-title">Simulez votre <em>financement</em> en quelques secondes.</h2>
+      <p class="finance-desc">Ajustez le montant et la durée pour estimer vos mensualités. Notre équipe affine ensuite l'offre selon votre profil.</p>
+      <button class="btn-primary" onclick="scrollSoon('contact')">Parler à un conseiller →</button>
+    </div>
+    <div class="sim-card">
+      <div class="sim-row">
+        <div class="sim-label">Prix du véhicule <b id="priceOut">25 000 000 FCFA</b></div>
+        <input type="range" class="sim-slider" id="priceSlider" min="8000000" max="60000000" step="500000" value="25000000" oninput="updateSim()">
+      </div>
+      <div class="sim-row">
+        <div class="sim-label">Durée <b id="durationOut">36 mois</b></div>
+        <input type="range" class="sim-slider" id="durationSlider" min="12" max="60" step="6" value="36" oninput="updateSim()">
+      </div>
+      <div class="sim-result">
+        <span style="font-size:.8rem;color:var(--gray)">Mensualité estimée</span>
+        <span class="sim-result-num" id="monthlyOut">694 444 FCFA/mois</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Avis clients</div>
+        <h2 class="section-title">Ce qu'ils disent de nous</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Un accueil impeccable et un essai routier qui m'a permis de me décider rapidement. Service au top."</div>
+        <div class="testi-author"><div class="testi-avatar">JN</div><div><div class="testi-name">Jean Ndongo</div><div class="testi-role">Douala</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Le financement a été monté en une semaine, sans stress. Je recommande vivement ABN Motors."</div>
+        <div class="testi-author"><div class="testi-avatar">SF</div><div><div class="testi-name">Sandra Foka</div><div class="testi-role">Yaoundé</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Equipe disponible même après l'achat pour l'entretien. Une vraie relation de confiance."</div>
+        <div class="testi-author"><div class="testi-avatar">PM</div><div><div class="testi-name">Paul Mvondo</div><div class="testi-role">Douala</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band" id="contact">
+    <div class="cta-band-title">Prêt à trouver votre prochaine voiture ?</div>
+    <button class="btn-cta-white" onclick="go('catalog')">Explorer le catalogue</button>
+  </div>
+
+  <footer>
+    <div class="footer-copy">© 2026 ABN Motors — Douala, Cameroun</div>
+    <div class="footer-links">
+      <span class="footer-link">Instagram</span>
+      <span class="footer-link">LinkedIn</span>
+      <span class="footer-link">Facebook</span>
+    </div>
+  </footer>
+</div>
+
+<div class="page" id="page-catalog">
+  <section class="section" style="padding-top:7rem">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Catalogue complet</div>
+        <h2 class="section-title">Toutes nos voitures disponibles</h2>
+      </div>
+    </div>
+    <div class="cars-grid" id="allCars"></div>
+  </section>
+</div>
+
+<div class="page" id="page-detail">
+  <div id="detailContent"></div>
+</div>
+
+<script>
+const cars=[
+  {id:1,name:'Toyota Land Cruiser Prado',cat:'SUV · 2026',img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=80',price:'38 500 000',fuel:'Diesel',trans:'Automatique',seats:'7 places',tag:'Nouveau',engine:'2.8L Turbo Diesel',power:'204 ch',consumption:'8.5 L/100km',color:'Noir nacré',desc:'Le Land Cruiser Prado incarne la robustesse et le confort. Idéal pour la ville comme pour les pistes, il offre un habitacle spacieux et une motorisation fiable, reconnue partout en Afrique centrale.'},
+  {id:2,name:'Mercedes-Benz C300',cat:'Berline · 2025',img:'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&q=80',price:'42 000 000',fuel:'Essence',trans:'Automatique',seats:'5 places',tag:'Premium',engine:'2.0L Turbo',power:'258 ch',consumption:'7.2 L/100km',color:'Gris graphite',desc:'Une berline qui allie élégance et performance. Intérieur haut de gamme, technologies de pointe et confort de conduite remarquable pour les trajets urbains comme longue distance.'},
+  {id:3,name:'Hyundai Tucson',cat:'SUV · 2025',img:'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80',price:'22 800 000',fuel:'Essence',trans:'Automatique',seats:'5 places',tag:'Best-seller',engine:'1.6L Turbo GDI',power:'180 ch',consumption:'6.8 L/100km',color:'Blanc perlé',desc:'Le SUV familial par excellence. Design moderne, sécurité renforcée et excellent rapport qualité-prix, parfait pour un usage quotidien comme pour les longs trajets.'},
+  {id:4,name:'Ford Ranger Raptor',cat:'Pickup · 2026',img:'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=900&q=80',price:'45 000 000',fuel:'Diesel',trans:'Automatique',seats:'5 places',tag:'Nouveau',engine:'3.0L V6 Turbo',power:'292 ch',consumption:'9.1 L/100km',color:'Rouge code',desc:'Conçu pour repousser les limites, le Ranger Raptor combine puissance et capacité tout-terrain exceptionnelle. La référence pour les professionnels exigeants.'},
+  {id:5,name:'Toyota Corolla',cat:'Berline · 2025',img:'https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=900&q=80',price:'15 500 000',fuel:'Essence',trans:'Manuelle',seats:'5 places',tag:'Économique',engine:'1.8L',power:'140 ch',consumption:'5.9 L/100km',color:'Argent métallisé',desc:'Fiable, économique et facile à entretenir. La Corolla reste le choix numéro un pour un premier véhicule ou un usage professionnel intensif.'},
+  {id:6,name:'Mercedes-Benz GLE',cat:'SUV · 2026',img:'https://images.unsplash.com/photo-1605515298946-d0573716bd86?w=900&q=80',price:'58 000 000',fuel:'Essence',trans:'Automatique',seats:'7 places',tag:'Luxe',engine:'3.0L Turbo I6',power:'367 ch',consumption:'9.8 L/100km',color:'Bleu nuit',desc:'Le summum du SUV de luxe. Espace généreux, technologie de pointe et présence routière imposante pour ceux qui ne font aucun compromis.'},
+];
+
+let currentSlide=0;
+function setSlide(i){
+  document.querySelectorAll('.hero-slide').forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  document.querySelectorAll('.hero-dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+  currentSlide=i;
+}
+setInterval(()=>{setSlide((currentSlide+1)%3)},5000);
+
+function renderCarCard(car){
+  return `<div class="car-card" onclick="showDetail(${car.id})">
+    <div class="car-img" style="background-image:url('${car.img}')">
+      <span class="car-tag">${car.tag}</span>
+    </div>
+    <div class="car-body">
+      <div class="car-name">${car.name}</div>
+      <div class="car-cat">${car.cat}</div>
+      <div class="car-specs">
+        <div class="car-spec">⛽ ${car.fuel}</div>
+        <div class="car-spec">⚙️ ${car.trans}</div>
+        <div class="car-spec">👥 ${car.seats}</div>
+      </div>
+      <div class="car-footer">
+        <div class="car-price">${car.price} FCFA</div>
+        <div class="car-cta">Fiche technique →</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('featuredCars').innerHTML = cars.slice(0,3).map(renderCarCard).join('');
+document.getElementById('allCars').innerHTML = cars.map(renderCarCard).join('');
+
+function showDetail(id){
+  const car = cars.find(c=>c.id===id);
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-hero" style="background-image:url('${car.img}')">
+      <div class="detail-hero-content">
+        <span class="detail-tag">${car.tag}</span>
+        <h1 class="detail-title">${car.name}</h1>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div>
+        <button class="back-btn" onclick="go('catalog')">← Retour au catalogue</button>
+        <p style="color:#ccc;font-size:.9rem;line-height:1.8;max-width:600px">${car.desc}</p>
+        <div class="detail-specs-grid">
+          <div class="detail-spec-card"><div class="detail-spec-label">Motorisation</div><div class="detail-spec-val">${car.engine}</div></div>
+          <div class="detail-spec-card"><div class="detail-spec-label">Puissance</div><div class="detail-spec-val">${car.power}</div></div>
+          <div class="detail-spec-card"><div class="detail-spec-label">Boîte de vitesse</div><div class="detail-spec-val">${car.trans}</div></div>
+          <div class="detail-spec-card"><div class="detail-spec-label">Carburant</div><div class="detail-spec-val">${car.fuel}</div></div>
+          <div class="detail-spec-card"><div class="detail-spec-label">Consommation</div><div class="detail-spec-val">${car.consumption}</div></div>
+          <div class="detail-spec-card"><div class="detail-spec-label">Coloris</div><div class="detail-spec-val">${car.color}</div></div>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div style="font-size:.78rem;color:var(--gray);margin-bottom:6px">Prix de vente</div>
+        <div style="font-family:'Archivo Black',sans-serif;font-size:1.8rem;color:var(--red);margin-bottom:1.5rem">${car.price} FCFA</div>
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:10px" onclick="alert('Demande d\\'essai envoyée !')">Réserver un essai</button>
+        <button class="btn-ghost-hero" style="width:100%;justify-content:center;display:flex" onclick="scrollSoon('finance');go('home')">Simuler un financement</button>
+      </div>
+    </div>
+  `;
+  go('detail');
+}
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function scrollSoon(id){
+  setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),100);
+}
+
+function updateSim(){
+  const price = parseInt(document.getElementById('priceSlider').value);
+  const duration = parseInt(document.getElementById('durationSlider').value);
+  const monthly = Math.round(price / duration);
+  document.getElementById('priceOut').textContent = price.toLocaleString('fr-FR') + ' FCFA';
+  document.getElementById('durationOut').textContent = duration + ' mois';
+  document.getElementById('monthlyOut').textContent = monthly.toLocaleString('fr-FR') + ' FCFA/mois';
+}
+updateSim();
+</script>
+</body>
+</html>

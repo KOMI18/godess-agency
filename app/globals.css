@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette Goddess Élite */
+  --goddess-black: #050505;     /* Noir mat absolu */
+  --goddess-dark: #0D0D0D;      /* Fonds secondaires (Cartes) */
+  --goddess-platinum: #F5F5F7;  /* Texte principal, blanc technologique */
+  --goddess-bronze: #8C7853;    /* Accentuation discret, pouvoir discret */
+  --goddess-muted: #666666;     /* Sous-titres et détails */
+  
+  --background: var(--goddess-black);
+  --foreground: var(--goddess-platinum);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-gd-black: var(--goddess-black);
+  --color-gd-dark: var(--goddess-dark);
+  --color-gd-platinum: var(--goddess-platinum);
+  --color-gd-bronze: var(--goddess-bronze);
+  --color-gd-muted: var(--goddess-muted);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Effet de révélation élégant pour le texte */
+.text-reveal {
+  background: linear-gradient(to right, var(--goddess-platinum) 0%, var(--goddess-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
